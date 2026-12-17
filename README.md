@@ -22,7 +22,6 @@ This repo is the **front door**: it holds the architecture overview and a script
 | [Chessboard-Training-Spec](https://github.com/artfern95/Chessboard-Training-Spec)               | —                         | OpenAPI contract        | Codegen → JAR (servlet interfaces, no delegate)                                                                |
 | [Chessboard-Rating-Lib](https://github.com/artfern95/Chessboard-Rating-Lib)                     | —                         | Java library            | Glicko-2 rating engine, used by Training                                                                       |
 | [Chessboard-ChessLink-Bridge](https://github.com/artfern95/Chessboard-ChessLink-Bridge)         | —                         | Python + npm workspace  | Everything that talks to the physical board: the Python BLE ↔ WS bridge and `@chessboard/chesslink-core` (TS)  |
-| [Chessboard-Ops-Bot](https://github.com/artfern95/Chessboard-Ops-Bot)                           | `chessboard-ops-bot`      | Python ≥ 3.12           | Telegram bot: `/status`, `/games`, `/alerts` and silences, reading Prometheus and Alertmanager                 |
 | [Chessboard-UI](https://github.com/artfern95/Chessboard-UI)                                     | `chessboard-ui`           | Angular 21              | SPA; its in-pod Caddy proxies the BFF so both share one origin                                                 |
 
 Directory name, `artifactId` and `spring.application.name` do not match on purpose; `ARCHITECTURE.md` §2 is the source of truth.
@@ -50,8 +49,9 @@ ChessBoard/
 ├── Chessboard-Training-Service/    │
 ├── Chessboard-*-Spec/              │
 ├── Chessboard-Rating-Lib/          │
-├── Chessboard-ChessLink-Bridge/    │
-└── Chessboard-Ops-Bot/             ┘
+└── Chessboard-ChessLink-Bridge/    ┘
 ```
 
-Each module's README explains how to build and run it. Java modules need Java 21 and Maven; the bridge needs Python and Node ≥ 22.12 for its npm workspace; the bot needs Python.
+Each module's README explains how to build and run it. Java modules need Java 21 and Maven; the bridge needs Python and Node ≥ 22.12 for its npm workspace.
+
+The ops Telegram bot is no longer part of this repo set: it became the cluster-wide [cluster-ops-bot](https://github.com/artfern95/cluster-ops-bot) (renamed from `Chessboard-Ops-Bot`), which answers `/chess status` and `/chess games` for ChessBoard.
