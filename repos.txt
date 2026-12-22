@@ -13,5 +13,6 @@ Chessboard-Orchestrator-Spec
 Chessboard-Training-Spec
 Chessboard-Rating-Lib
 Chessboard-ChessLink-Bridge
+Chessboard-WearOS-Bridge
 # Private: plans, specs and agent instructions. Skipped if you have no access.
 ChessBoard-Docs docs
